@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhóm 09 · DT15 Thi trắc nghiệm trực tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --subtle: #f3f4f6;
+      --border: #e5e7eb;
+      --border-soft: #eef0f3;
+      --border-strong: #d1d5db;
+      --ink: #111827;
+      --ink-2: #4b5563;
+      --ink-3: #6b7280;
+      --accent: #0d6e6e;
+      --accent-hover: #0a5858;
+      --accent-bg: #eef7f7;
+      --accent-line: #c7e5e5;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-line: #ccefd6;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-line: #fae3a2;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-line: #f8cdcd;
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05), 0 4px 12px rgba(17, 24, 39, 0.025);
+      --r: 12px;
+      --r-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.hide-sql .sql-tag { display: none !important; }
+    body.exam-locked .exam-protected {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Sticky Single-Row Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(13, 110, 110, 0.25);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+
+    /* Refined Underline Tabs */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      position: relative;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 0 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.14s ease;
+    }
+    .nav-tab svg { width: 15px; height: 15px; opacity: 0.72; }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-tab.active svg { opacity: 1; }
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .lang-seg {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+    .sql-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background 0.12s ease;
+    }
+    .sql-toggle:hover { background: var(--subtle); }
+
+    @media (max-width: 860px) {
+      .topbar-in { height: auto; flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
+      .nav-tabs { order: 3; width: 100%; height: 42px; }
+      .nav-tab { padding: 0 10px; }
+    }
+
+    /* Main Page */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 28px 64px;
+      min-height: calc(100vh - 110px);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0.5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .page-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-3);
+    }
+
+    /* KPI Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stat-box:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .stat-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-ico svg { width: 15px; height: 15px; }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-note {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    @media (max-width: 820px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    /* Clean Meta Strip inside Matrix Card */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: #f9fafb;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .meta-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink-2);
+    }
+    .meta-sep { color: var(--border-strong); }
+
+    .sql-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--subtle);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+
+    /* Controls */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="search"], button {
+      font-family: inherit;
+      font-size: 13px;
+    }
+    select, input[type="search"] {
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 170px;
+      max-width: 100%;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    select:focus, input[type="search"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 110, 110, 0.1);
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .btn-sm { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 7px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(13, 110, 110, 0.2);
+    }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: #1f2937; }
+    .btn-danger { background: var(--bad); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #991b1b; }
+    .btn-line {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-line:hover:not(:disabled) { background: var(--subtle); border-color: #9ca3af; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+      background: transparent;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #fafbfc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+    /* Grouped Matrix Cell Pill */
+    .mx-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .mx-cell strong { color: var(--ink); font-weight: 700; }
+    .mx-cell.short { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+    .mx-cell.short strong { color: var(--bad); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+    .b-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+    .b-bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+    .b-teal { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-line); }
+    .b-gray { background: var(--subtle); color: var(--ink-2); border: 1px solid var(--border); }
+
+    /* Notices */
+    .msg {
+      padding: 12px 15px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      margin-bottom: 14px;
+    }
+    .msg-ok { background: var(--ok-bg); border-color: var(--ok-line); color: #14532d; }
+    .msg-warn { background: var(--warn-bg); border-color: var(--warn-line); color: #78350f; }
+    .msg-bad { background: var(--bad-bg); border-color: var(--bad-line); color: #7f1d1d; }
+    .msg-info { background: var(--accent-bg); border-color: var(--accent-line); color: #0a5858; }
+
+    /* Collapsible */
+    details.fold {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border-soft);
+    }
+    details.fold summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      user-select: none;
+    }
+    details.fold summary:hover { color: var(--ink); }
+    details.fold[open] summary { margin-bottom: 12px; color: var(--ink); }
+
+    /* Centered Exam Setup */
+    .exam-setup {
+      max-width: 520px;
+      margin: 18px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 30px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .field select { width: 100%; height: 40px; }
+    .rules-list {
+      margin: 16px 0 20px;
+      padding: 13px 15px;
+      background: #f9fafb;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .rules-list div { margin-bottom: 5px; display: flex; gap: 8px; }
+    .rules-list div:last-child { margin-bottom: 0; }
+
+    /* Active Exam Room */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 288px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } }
+    .exam-rail {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shield-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .shield-bar.warn { border-color: var(--bad-line); background: var(--bad-bg); }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-display.urgent { color: var(--bad); }
+
+    /* Question Cards */
+    .q-list { display: flex; flex-direction: column; gap: 12px; }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-xs);
+    }
+    .q-card.ok { border-color: #86efac; }
+    .q-card.bad { border-color: #fca5a5; }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .q-num { font-weight: 700; color: var(--ink); font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }
+    .q-text { font-size: 14.5px; font-weight: 500; color: var(--ink); margin-bottom: 14px; white-space: pre-wrap; }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      background: #fafafa;
+      font-size: 13.5px;
+      transition: all 0.12s ease;
+    }
+    label.opt { cursor: pointer; }
+    label.opt:hover { border-color: var(--border-strong); background: var(--subtle); }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt-k {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt.sel { border-color: var(--accent); background: var(--accent-bg); }
+    .opt.sel .opt-k { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .opt.right { border-color: var(--ok); background: var(--ok-bg); }
+    .opt.right .opt-k { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+    .opt.wrong .opt-k { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    .q-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* OMR Sheet */
+    .omr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
+    .omr-i {
+      height: 33px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .omr-i:hover { border-color: var(--accent); color: var(--accent); }
+    .omr-i.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .omr-i.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .omr-i.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    .bar-bg { height: 6px; background: var(--border-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fg { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.2s ease; }
+
+    .score-card {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      border-radius: var(--r);
+      padding: 18px 20px;
+    }
+    .score-big { font-size: 32px; font-weight: 800; color: var(--ok); letter-spacing: -0.03em; line-height: 1.1; }
+
+    /* Subtabs */
+    .seg {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-b {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      cursor: pointer;
+    }
+    .seg-b.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
+
+    .footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 28px 28px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .toast-box {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    }
+    .toast.bad { background: var(--bad); }
+
+    .empty { text-align: center; padding: 36px 16px; color: var(--ink-3); font-size: 13.5px; }
+  </style>
+</head>
+<body class="hide-sql">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="brand-mark">N9</span>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title"></span>
+          <span class="brand-sub" id="brand-sub"></span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main">
+        <button type="button" class="nav-tab active" data-tab="overview" id="tab-btn-overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="lbl"></span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="generator" id="tab-btn-generator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="lbl"></span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="exam" id="tab-btn-exam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="lbl"></span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="stats" id="tab-btn-stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="lbl"></span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="sql-toggle">
+          <input type="checkbox" id="chk-sql" />
+          <span>SQL</span>
+        </label>
+        <div class="lang-seg">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- TAB 1: OVERVIEW & MATRIX -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="ov-title"></h1>
+          <p class="page-sub" id="ov-desc"></p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-line" id="btn-ov-reload"></button>
+          <button type="button" class="btn btn-accent" id="btn-ov-next"></button>
+        </div>
+      </div>
+
+      <div id="ov-msg"></div>
+      <div class="stats-row" id="ov-kpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">
+              <span id="ov-mx-title"></span>
+              <span class="sql-tag">Q6 · chi_tiet_ma_tran ↔ cau_hoi</span>
+            </h2>
+            <p class="card-sub" id="ov-mx-sub"></p>
+          </div>
+          <select id="ov-mx-select"></select>
+        </div>
+        <div id="ov-mx-meta"></div>
+        <div class="table-wrap" id="ov-mx-grouped"></div>
+
+        <details class="fold">
+          <summary id="ov-mx-detail-sum"></summary>
+          <div class="table-wrap" id="ov-mx-table"></div>
+        </details>
+
+        <details class="fold">
+          <summary id="ov-topic-sum"></summary>
+          <div class="table-wrap" id="ov-topic-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: GENERATOR -->
+    <section id="tab-generator" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="gen-title"></h1>
+          <p class="page-sub" id="gen-desc"></p>
+        </div>
+        <div class="row">
+          <select id="gen-mx-select"></select>
+          <button type="button" class="btn btn-line" id="btn-gen-1"></button>
+          <button type="button" class="btn btn-accent" id="btn-gen-5"></button>
+        </div>
+      </div>
+
+      <div id="gen-msg"></div>
+      <div id="gen-body"></div>
+    </section>
+
+    <!-- TAB 3: EXAM ROOM -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="ex-title"></h1>
+          <p class="page-sub" id="ex-desc"></p>
+        </div>
+        <button type="button" class="btn btn-line btn-sm" id="btn-toggle-history"></button>
+      </div>
+
+      <div id="ex-msg"></div>
+      <div id="ex-stage"></div>
+
+      <div id="ex-history-wrap" style="margin-top:20px; display:none;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">
+                <span id="trig-title"></span>
+                <span class="sql-tag">trg_kiem_tra_chi_tiet_bai_lam · trg_bao_ve_bai_lam</span>
+              </h2>
+              <p class="card-sub" id="trig-sub"></p>
+            </div>
+            <div class="row">
+              <select id="trig-select" style="min-width:240px;"></select>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-trig-test"></button>
+            </div>
+          </div>
+          <div id="trig-out"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">
+              <span id="att-title"></span>
+              <span class="sql-tag">vw_chi_tiet_ket_qua_bai_lam</span>
+            </h2>
+            <button type="button" class="btn btn-line btn-sm" id="btn-att-reload"></button>
+          </div>
+          <div class="table-wrap" id="att-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANALYTICS -->
+    <section id="tab-stats" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="st-title"></h1>
+          <p class="page-sub" id="st-desc"></p>
+        </div>
+        <div class="row">
+          <select id="st-topic-select"></select>
+          <button type="button" class="btn btn-accent" id="btn-st-refresh"></button>
+        </div>
+      </div>
+
+      <div id="st-msg"></div>
+      <div class="stats-row" id="st-kpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="seg">
+            <button type="button" class="seg-b active" data-sub="fn" id="st-sub-fn"></button>
+            <button type="button" class="seg-b" data-sub="mv" id="st-sub-mv"></button>
+          </div>
+          <div class="row">
+            <input type="search" id="st-search" style="min-width:170px;" />
+            <select id="st-sort" style="min-width:155px;"></select>
+            <label class="sql-toggle">
+              <input type="checkbox" id="chk-only-ans" checked />
+              <span id="lbl-only-ans"></span>
+            </label>
+          </div>
+        </div>
+
+        <div id="st-panel-fn">
+          <div class="card-head" style="margin-bottom:8px;">
+            <span class="card-title">
+              <span id="st-fn-title"></span>
+              <span class="sql-tag">fn_thong_ke_ty_le_dung_cau_hoi</span>
+            </span>
+            <span class="badge b-gray" id="st-fn-cnt"></span>
+          </div>
+          <div class="table-wrap" id="st-fn-table"></div>
+        </div>
+
+        <div id="st-panel-mv" style="display:none;">
+          <div class="card-head" style="margin-bottom:8px;">
+            <span class="card-title">
+              <span id="st-mv-title"></span>
+              <span class="sql-tag">mv_thong_ke_cau_hoi</span>
+            </span>
+            <span class="badge b-gray" id="st-mv-cnt"></span>
+          </div>
+          <div class="table-wrap" id="st-mv-table"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Nhóm 09 · Đề tài DT15 — Hệ thống Thi trắc nghiệm trực tuyến</span>
+    <span>PostgreSQL 18 · dt15_thi_trac_nghiem</span>
+  </footer>
+
+  <div class="toast-box" id="toast-box"></div>
+
+  <script>
+    const I18N = {
+      vi: {
+        brand: "Thi trắc nghiệm",
+        brandSub: "Nhóm 09 · DT15",
+        tabs: { overview: "Tổng quan", generator: "Sinh đề", exam: "Phòng thi", stats: "Thống kê" },
+        ovTitle: "Tổng quan & Ma trận đề",
+        ovDesc: "Ngân hàng câu hỏi và kiểm tra độ phủ của từng ma trận theo chủ đề.",
+        reload: "Tải lại",
+        ovNext: "Sinh đề mới →",
+        kpis: {
+          bank: "Câu hỏi sẵn sàng",
+          bankSub: (r, d, s) => `Tổng ${r + d + s} · nháp ${d}`,
+          mx: "Ma trận hoạt động",
+          mxSub: "Khung ma trận đề",
+          ex: "Đề thi đã tạo",
+          exSub: "Sẵn sàng thi",
+          att: "Lượt đã chấm",
+          attSub: (sv) => `${sv} sinh viên`,
+        },
+        ovMxTitle: "Ma trận theo chủ đề",
+        ovMxSub: "Định dạng: số câu yêu cầu / số câu sẵn sàng trong ngân hàng.",
+        ovMxDetailSum: "Xem bảng chi tiết từng dòng (Chủ đề × Mức độ)",
+        ovTopicSum: "Xem phân bổ toàn bộ 6 chủ đề",
+        enough: "Đủ nguồn",
+        lack: "Thiếu",
+        totalQ: "câu",
+        min: "phút",
+        pts: "điểm",
+        maxNonOverlap: "Không trùng tối đa",
+        examsUnit: "đề",
+        sumCol: "Tổng",
+        genTitle: "Sinh đề theo ma trận",
+        genDesc: "Sinh 1 đề để xem nội dung hoặc 5 đề để kiểm chứng cùng một ma trận.",
+        btnGen1: "Sinh 1 đề",
+        btnGen5: "Sinh 5 đề",
+        genEmpty: "Chọn ma trận ở góc phải rồi nhấn <strong>Sinh 1 đề</strong> hoặc <strong>Sinh 5 đề</strong>.",
+        genErr: "Không thể sinh đề",
+        match100: "Khớp 100% ma trận",
+        mismatch: "Lệch ma trận",
+        matchTag: "Khớp",
+        showAns: "Hiện đáp án",
+        cellFold: "Chi tiết từng ô ma trận",
+        btnSave5: "Lưu 5 đề vào CSDL",
+        saved5: (p, n) => `Đã lưu ${n} đề mới (<code>${esc(p)}</code>).`,
+        takeNow: "Vào thi →",
+        viewExam: "Xem đề",
+        closeExam: "Đóng",
+        overlapFold: "Độ trùng lặp giữa 5 đề",
+        exTitle: "Phòng thi giám sát",
+        exDesc: "Trộn câu hỏi/đáp án theo từng phiên, đếm giờ phía máy chủ và ghi nhận vi phạm vào CSDL.",
+        toggleHistory: "Lịch sử & Kiểm tra Trigger",
+        hideHistory: "Ẩn lịch sử",
+        setupTitle: "Bắt đầu làm bài",
+        setupSub: "Chọn thí sinh và đề thi để mở phiên thi có giám sát.",
+        lblStudent: "Thí sinh",
+        lblExam: "Đề thi",
+        rulesTitle: "Quy chế chống gian lận (ghi nhận tự động vào PostgreSQL):",
+        rules: [
+          "Đề thi và đáp án A/B/C/D được trộn riêng cho từng thí sinh.",
+          "Tự động lưu mỗi lựa chọn và kiểm tra thời gian nộp ở máy chủ.",
+          "Rời tab, thoát cửa sổ hoặc sao chép nội dung sẽ bị cảnh báo.",
+          "Vi phạm 3 lần hoặc hết giờ sẽ tự động nộp bài và khóa kết quả.",
+        ],
+        btnStartExam: "Bắt đầu thi",
+        shieldActive: "Giám sát đang bật",
+        violations: (n, max) => `Vi phạm: ${n}/${max}`,
+        omrTitle: "Phiếu trả lời",
+        answered: (d, t) => `${d}/${t} câu`,
+        btnClear: "Xóa",
+        btnSubmit: "Nộp bài",
+        confirmSubmit: "Xác nhận nộp bài và khóa kết quả?",
+        warnViolation: (n, max) => `Cảnh báo vi phạm (${n}/${max}): Đã ghi nhật ký vào PostgreSQL.`,
+        autoSubmitViolation: "Đạt giới hạn vi phạm (3/3) — Hệ thống tự động nộp bài!",
+        autoSubmitTimeout: "Hết thời gian làm bài — Hệ thống tự động nộp bài!",
+        scoreLabel: "Điểm số",
+        correctLabel: (c, t) => `Đúng ${c}/${t} câu`,
+        scale10: (s) => `Hệ 10: ${s}/10`,
+        newAttempt: "Làm bài mới",
+        yourAns: "Chọn",
+        keyAns: "Đáp án",
+        blank: "Trống",
+        explain: "Giải thích",
+        trigTitle: "Kiểm tra Trigger chống sửa điểm",
+        trigSub: "Thử sửa đáp án một bài đã chấm ('da_cham') — PostgreSQL phải từ chối.",
+        btnTrig: "Thử sửa bài đã chấm",
+        trigOk: "Đã chặn thành công thao tác sửa trái phép",
+        attTitle: "Lượt thi gần đây",
+        stTitle: "Thống kê câu hỏi",
+        stDesc: "Tỷ lệ trả lời đúng và kiểm định độ khó thực tế.",
+        btnRefreshMv: "Làm mới MV",
+        onlyAns: "Chỉ câu đã thi",
+        searchPh: "Tìm ID / chủ đề...",
+        subFn: "Thời gian thực",
+        subMv: "Kiểm định độ khó (MV)",
+        stKpis: {
+          q: "Tất cả chủ đề",
+          qLbl: "Câu hỏi lọc",
+          qSub: (n) => `${n} câu đã thi`,
+          avg: "Tỷ lệ đúng TB",
+          avgSub: "Trên câu đã thi",
+          fit: "Đúng mức độ",
+          fitSub: (n) => `${n} dòng MV`,
+          rev: "Cần rà soát",
+          revSub: (h, e) => `Khó ${h} · Dễ ${e}`,
+        },
+        sorts: { default: "Mặc định", asc: "Thấp → Cao", desc: "Cao → Thấp", attempts: "Nhiều lượt" },
+        levels: { de: "Dễ", trung_binh: "TB", kho: "Khó" },
+        grades: { "Xuat sac": "Xuất sắc", "Gioi": "Giỏi", "Kha": "Khá", "Trung binh": "TB", "Yeu": "Yếu", "Chua xep loai": "Chưa chấm" },
+        evals: {
+          "Phu hop muc do khai bao": ["Phù hợp", "b-ok"],
+          "De hon": ["Dễ hơn", "b-teal"],
+          "Kho hon": ["Khó hơn", "b-warn"],
+          "Chua danh gia": ["Chưa đánh giá", "b-gray"],
+        },
+        cols: {
+          code: "Mã", name: "Chủ đề", lvl: "Mức độ", req: "Cần", pts: "Điểm", ready: "Có",
+          diff: "Dư", max: "Tối đa", st: "Trạng thái", actual: "Thực tế", res: "Kết quả",
+          exam: "Đề", qCnt: "Câu", dist: "Dễ/TB/Khó", cells: "Ô khớp", act: "Thao tác",
+          sv: "Sinh viên", score: "Điểm", vio: "Vi phạm", rank: "Loại",
+          att: "Lượt", right: "Đúng", pct: "Tỷ lệ", decl: "Khai báo", used: "Số đề",
+          rwb: "Lượt (Đ/S/T)", est: "Thực tế", eval: "Đánh giá",
+        },
+        noData: "Không có dữ liệu.",
+      },
+      th: {
+        brand: "ระบบสอบปรนัย",
+        brandSub: "Nhóm 09 · DT15",
+        tabs: { overview: "ภาพรวม", generator: "สุ่มข้อสอบ", exam: "ห้องสอบ", stats: "สถิติ" },
+        ovTitle: "ภาพรวม & เมทริกซ์",
+        ovDesc: "ตรวจคลังข้อสอบและความพร้อมของเมทริกซ์แยกตามหัวข้อ",
+        reload: "รีเฟรช",
+        ovNext: "สุ่มข้อสอบ →",
+        kpis: {
+          bank: "ข้อสอบพร้อมใช้",
+          bankSub: (r, d, s) => `ทั้งหมด ${r + d + s} · ร่าง ${d}`,
+          mx: "เมทริกซ์ใช้งาน",
+          mxSub: "โครงสร้างข้อสอบ",
+          ex: "ชุดข้อสอบ",
+          exSub: "พร้อมสอบ",
+          att: "ตรวจแล้ว",
+          attSub: (sv) => `${sv} นักศึกษา`,
+        },
+        ovMxTitle: "เมทริกซ์แยกตามหัวข้อ",
+        ovMxSub: "รูปแบบตัวเลข: จำนวนข้อที่ต้องการ / ข้อสอบพร้อมใช้ในคลัง",
+        ovMxDetailSum: "ดูตารางรายละเอียดครบทุกแถว (หัวข้อ × ความยาก)",
+        ovTopicSum: "ดูคลังข้อสอบทั้งหมด 6 หัวข้อ",
+        enough: "พอ",
+        lack: "ขาด",
+        totalQ: "ข้อ",
+        min: "นาที",
+        pts: "คะแนน",
+        maxNonOverlap: "สุ่มไม่ซ้ำสูงสุด",
+        examsUnit: "ชุด",
+        sumCol: "รวม",
+        genTitle: "สุ่มข้อสอบตามเมทริกซ์",
+        genDesc: "สุ่มดู 1 ชุด หรือสุ่ม 5 ชุดจากเมทริกซ์เดียวกันเพื่อตรวจสอบความถูกต้อง",
+        btnGen1: "สุ่ม 1 ชุด",
+        btnGen5: "สุ่ม 5 ชุด",
+        genEmpty: "เลือกเมทริกซ์มุมขวาบนแล้วกด <strong>สุ่ม 1 ชุด</strong> หรือ <strong>สุ่ม 5 ชุด</strong>",
+        genErr: "สุ่มข้อสอบไม่สำเร็จ",
+        match100: "ตรงเมทริกซ์ 100%",
+        mismatch: "คลาดเคลื่อน",
+        matchTag: "ตรง",
+        showAns: "เฉลย",
+        cellFold: "รายละเอียดแต่ละช่องเมทริกซ์",
+        btnSave5: "บันทึก 5 ชุดลง DB",
+        saved5: (p, n) => `บันทึกแล้ว ${n} ชุด (<code>${esc(p)}</code>)`,
+        takeNow: "เข้าสอบ →",
+        viewExam: "ดูโจทย์",
+        closeExam: "ปิด",
+        overlapFold: "ตารางข้อซ้ำระหว่าง 5 ชุด",
+        exTitle: "ห้องสอบแบบป้องกันการโกง",
+        exDesc: "สลับโจทย์และตัวเลือกเฉพาะคน นับเวลาจากเซิร์ฟเวอร์ และบันทึกการทำผิดกฎลง PostgreSQL",
+        toggleHistory: "ประวัติ & ทดสอบ Trigger",
+        hideHistory: "ซ่อนประวัติ",
+        setupTitle: "เริ่มทำข้อสอบ",
+        setupSub: "เลือกนักศึกษาและชุดข้อสอบเพื่อเปิดรอบสอบแบบมีระบบคุมสอบ",
+        lblStudent: "นักศึกษา",
+        lblExam: "ชุดข้อสอบ",
+        rulesTitle: "กฎป้องกันการโกง (บันทึกอัตโนมัติลง PostgreSQL):",
+        rules: [
+          "สลับลำดับข้อสอบและตัวเลือก A/B/C/D แยกเฉพาะแต่ละรอบสอบ",
+          "บันทึกคำตอบทุกข้อและตรวจสอบเวลาส่งจากเซิร์ฟเวอร์",
+          "สลับแท็บ ออกจากหน้าจอ หรือคัดลอกข้อความจะถูกแจ้งเตือน",
+          "ผิดกฎครบ 3 ครั้ง หรือหมดเวลา ระบบจะส่งข้อสอบและล็อกคะแนนทันที",
+        ],
+        btnStartExam: "เริ่มสอบ",
+        shieldActive: "เปิดระบบป้องกันการโกง",
+        violations: (n, max) => `ผิดกฎ: ${n}/${max}`,
+        omrTitle: "กระดาษคำตอบ",
+        answered: (d, t) => `${d}/${t} ข้อ`,
+        btnClear: "ล้าง",
+        btnSubmit: "ส่งข้อสอบ",
+        confirmSubmit: "ยืนยันส่งข้อสอบและล็อกผลคะแนน?",
+        warnViolation: (n, max) => `แจ้งเตือนผิดกฎ (${n}/${max}): บันทึกลง PostgreSQL แล้ว`,
+        autoSubmitViolation: "ผิดกฎครบ 3/3 ครั้ง — ระบบส่งข้อสอบให้อัตโนมัติ!",
+        autoSubmitTimeout: "หมดเวลาสอบ — ระบบส่งข้อสอบให้อัตโนมัติ!",
+        scoreLabel: "คะแนน",
+        correctLabel: (c, t) => `ถูก ${c}/${t} ข้อ`,
+        scale10: (s) => `ฐาน 10: ${s}/10`,
+        newAttempt: "เริ่มสอบใหม่",
+        yourAns: "เลือก",
+        keyAns: "เฉลย",
+        blank: "ว่าง",
+        explain: "คำอธิบาย",
+        trigTitle: "ทดสอบ Trigger ป้องกันแก้คะแนน",
+        trigSub: "ทดลองแก้คำตอบของใบสอบที่ตรวจแล้ว ('da_cham') — DB จะปฏิเสธทันที",
+        btnTrig: "ลองแก้ใบสอบที่ตรวจแล้ว",
+        trigOk: "บล็อกการแก้ไขโดยไม่ได้รับอนุญาตสำเร็จ",
+        attTitle: "ประวัติการสอบล่าสุด",
+        stTitle: "สถิติข้อสอบ",
+        stDesc: "อัตราตอบถูกและประเมินความยากจริง",
+        btnRefreshMv: "รีเฟรช MV",
+        onlyAns: "เฉพาะข้อที่สอบแล้ว",
+        searchPh: "ค้นหา ID / หัวข้อ...",
+        subFn: "เรียลไทม์",
+        subMv: "ความยาก (MV)",
+        stKpis: {
+          q: "ทุกหัวข้อ",
+          qLbl: "ข้อสอบที่กรอง",
+          qSub: (n) => `สอบแล้ว ${n} ข้อ`,
+          avg: "อัตราถูกเฉลี่ย",
+          avgSub: "เฉพาะข้อที่สอบ",
+          fit: "เหมาะสม",
+          fitSub: (n) => `${n} แถว MV`,
+          rev: "ควรทบทวน",
+          revSub: (h, e) => `ยาก ${h} · ง่าย ${e}`,
+        },
+        sorts: { default: "ค่าเริ่มต้น", asc: "ต่ำ → สูง", desc: "สูง → ต่ำ", attempts: "ตอบมากสุด" },
+        levels: { de: "ง่าย", trung_binh: "กลาง", kho: "ยาก" },
+        grades: { "Xuat sac": "ดีเยี่ยม", "Gioi": "ดี", "Kha": "ค่อนข้างดี", "Trung binh": "พอใช้", "Yeu": "ปรับปรุง", "Chua xep loai": "ยังไม่ตรวจ" },
+        evals: {
+          "Phu hop muc do khai bao": ["เหมาะสม", "b-ok"],
+          "De hon": ["ง่ายกว่า", "b-teal"],
+          "Kho hon": ["ยากกว่า", "b-warn"],
+          "Chua danh gia": ["ยังไม่ประเมิน", "b-gray"],
+        },
+        cols: {
+          code: "รหัส", name: "หัวข้อ", lvl: "ระดับ", req: "ต้องการ", pts: "คะแนน", ready: "พร้อม",
+          diff: "ส่วนต่าง", max: "สูงสุด", st: "สถานะ", actual: "ได้จริง", res: "ผล",
+          exam: "ชุด", qCnt: "ข้อ", dist: "ง/ก/ย", cells: "ช่องตรง", act: "จัดการ",
+          sv: "นักศึกษา", score: "คะแนน", vio: "ผิดกฎ", rank: "ระดับ",
+          att: "ตอบ", right: "ถูก", pct: "อัตรา", decl: "ตั้งไว้", used: "ชุด",
+          rwb: "ตอบ (ถ/ผ/ว)", est: "จริง", eval: "ผล",
+        },
+        noData: "ไม่พบข้อมูล",
+      },
+    };
+
+    const S = {
+      lang: localStorage.getItem("dt15_lang") === "th" ? "th" : "vi",
+      showSql: localStorage.getItem("dt15_sql") === "1",
+      overview: null, preview: null, batch5: null, saved5: null, expandLan: null, showAns: true,
+      examsCtx: null, session: null, sessionQs: [], sessionAns: {}, timerId: null, remainingSec: 0,
+      graded: null, showHistory: false, trigRes: null, submitting: false, lastVioAt: 0,
+      stats: null, stSub: "fn", stSearch: "", stSort: "default", onlyAns: true,
+    };
+
+    const t = () => I18N[S.lang];
+    const esc = (v) => (v == null ? "" : String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"));
+
+    function toast(msg, bad = false) {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      el.className = "toast" + (bad ? " bad" : "");
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function setMsg(id, type, html) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = html ? `<div class="msg ${type ? "msg-" + type : ""}">${html}</div>` : "";
+    }
+
+    function lvlBadge(m) {
+      const lbl = t().levels[m] || m;
+      const cls = m === "de" ? "b-ok" : m === "trung_binh" ? "b-warn" : m === "kho" ? "b-bad" : "b-gray";
+      return `<span class="badge ${cls}">${esc(lbl)}</span>`;
+    }
+
+    function gradeBadge(g) {
+      const lbl = t().grades[g] || g || "-";
+      const map = { "Xuat sac": "b-ok", "Gioi": "b-teal", "Kha": "b-warn", "Trung binh": "b-gray", "Yeu": "b-bad" };
+      return `<span class="badge ${map[g] || "b-gray"}">${esc(lbl)}</span>`;
+    }
+
+    async function api(url, opts = {}) {
+      const r = await fetch(url, { headers: { "Content-Type": "application/json" }, ...opts });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error(d.error || `HTTP ${r.status}`); e.status = r.status; throw e; }
+      return d;
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${id}`));
+      if (id === "exam" && !S.examsCtx) loadExamsCtx();
+      if (id === "stats" && !S.stats) loadStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    function applySql() {
+      document.body.classList.toggle("hide-sql", !S.showSql);
+      document.getElementById("chk-sql").checked = S.showSql;
+    }
+    document.getElementById("chk-sql").addEventListener("change", (e) => {
+      S.showSql = e.target.checked; localStorage.setItem("dt15_sql", S.showSql ? "1" : "0"); applySql();
+    });
+
+    function applyI18n() {
+      const tr = t();
+      document.documentElement.lang = S.lang;
+      document.getElementById("brand-title").textContent = tr.brand;
+      document.getElementById("brand-sub").textContent = tr.brandSub;
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === S.lang));
+      ["overview", "generator", "exam", "stats"].forEach((k) => {
+        document.querySelector(`#tab-btn-${k} .lbl`).textContent = tr.tabs[k];
+      });
+
+      document.getElementById("ov-title").textContent = tr.ovTitle;
+      document.getElementById("ov-desc").textContent = tr.ovDesc;
+      document.getElementById("btn-ov-reload").textContent = tr.reload;
+      document.getElementById("btn-ov-next").textContent = tr.ovNext;
+      document.getElementById("ov-mx-title").textContent = tr.ovMxTitle;
+      document.getElementById("ov-mx-sub").textContent = tr.ovMxSub;
+      document.getElementById("ov-mx-detail-sum").textContent = tr.ovMxDetailSum;
+      document.getElementById("ov-topic-sum").textContent = tr.ovTopicSum;
+
+      document.getElementById("gen-title").textContent = tr.genTitle;
+      document.getElementById("gen-desc").textContent = tr.genDesc;
+      document.getElementById("btn-gen-1").textContent = tr.btnGen1;
+      document.getElementById("btn-gen-5").textContent = tr.btnGen5;
+
+      document.getElementById("ex-title").textContent = tr.exTitle;
+      document.getElementById("ex-desc").textContent = tr.exDesc;
+      document.getElementById("btn-toggle-history").textContent = S.showHistory ? tr.hideHistory : tr.toggleHistory;
+      document.getElementById("trig-title").textContent = tr.trigTitle;
+      document.getElementById("trig-sub").textContent = tr.trigSub;
+      document.getElementById("btn-trig-test").textContent = tr.btnTrig;
+      document.getElementById("att-title").textContent = tr.attTitle;
+      document.getElementById("btn-att-reload").textContent = tr.reload;
+
+      document.getElementById("st-title").textContent = tr.stTitle;
+      document.getElementById("st-desc").textContent = tr.stDesc;
+      document.getElementById("btn-st-refresh").textContent = tr.btnRefreshMv;
+      document.getElementById("lbl-only-ans").textContent = tr.onlyAns;
+      document.getElementById("st-search").placeholder = tr.searchPh;
+      document.getElementById("st-sub-fn").textContent = tr.subFn;
+      document.getElementById("st-sub-mv").textContent = tr.subMv;
+      document.getElementById("st-fn-title").textContent = tr.subFn;
+      document.getElementById("st-mv-title").textContent = tr.subMv;
+      const ss = document.getElementById("st-sort");
+      ss.innerHTML = Object.entries(tr.sorts).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+      ss.value = S.stSort;
+
+      applySql();
+      if (S.overview) { renderOverview(S.overview); renderOvMatrix(); }
+      if (S.preview) renderPreview(S.preview);
+      else if (S.batch5) renderBatch5(S.batch5);
+      else document.getElementById("gen-body").innerHTML = `<div class="card"><div class="empty">${tr.genEmpty}</div></div>`;
+      renderExamStage();
+      if (S.examsCtx) renderHistory(S.examsCtx.recent_attempts || []);
+      if (S.trigRes) renderTrigRes(S.trigRes);
+      if (S.stats) renderStats(S.stats);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+      S.lang = b.dataset.lang; localStorage.setItem("dt15_lang", S.lang); applyI18n();
+    }));
+
+    // TAB 1
+    document.getElementById("btn-ov-reload").addEventListener("click", loadOverview);
+    document.getElementById("btn-ov-next").addEventListener("click", () => switchTab("generator"));
+    document.getElementById("ov-mx-select").addEventListener("change", renderOvMatrix);
+
+    async function loadOverview() {
+      try {
+        const data = await api("/api/overview");
+        S.overview = data;
+        setMsg("ov-msg", "", "");
+        const ovSel = document.getElementById("ov-mx-select");
+        const genSel = document.getElementById("gen-mx-select");
+        const pOv = ovSel.value, pGen = genSel.value;
+        const opts = (data.matrices || []).map((m) => `<option value="${esc(m.ma_tran_id)}">${esc(m.ma_ky_thi)} — ${esc(m.ten_ma_tran)} (${esc(m.tong_so_cau)})</option>`).join("");
+        ovSel.innerHTML = opts; genSel.innerHTML = opts;
+        if (pOv) ovSel.value = pOv;
+        if (pGen) genSel.value = pGen;
+        renderOverview(data);
+        renderOvMatrix();
+      } catch (e) { setMsg("ov-msg", "bad", esc(e.message)); }
+    }
+
+    function renderOverview(data) {
+      const k = data.kpi || {}, tr = t(), c = tr.cols;
+      document.getElementById("ov-kpis").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-top"><span class="stat-lbl">${esc(tr.kpis.bank)}</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span></div>
+          <div class="stat-num">${esc(k.cau_hoi_san_sang)}</div>
+          <div class="stat-note">${esc(tr.kpis.bankSub(k.cau_hoi_san_sang, k.cau_hoi_nhap, k.cau_hoi_ngung))}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-top"><span class="stat-lbl">${esc(tr.kpis.mx)}</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span></div>
+          <div class="stat-num">${esc(k.ma_tran_hoat_dong)}<span style="font-size:15px;color:var(--ink-3);font-weight:500;"> / ${esc(k.ma_tran_total)}</span></div>
+          <div class="stat-note">${esc(tr.kpis.mxSub)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-top"><span class="stat-lbl">${esc(tr.kpis.ex)}</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span></div>
+          <div class="stat-num">${esc(k.de_thi_total)}</div>
+          <div class="stat-note">${esc(tr.kpis.exSub)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-top"><span class="stat-lbl">${esc(tr.kpis.att)}</span><span class="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div>
+          <div class="stat-num">${esc(k.bai_lam_da_cham)}</div>
+          <div class="stat-note">${esc(tr.kpis.attSub(k.sinh_vien_total))}</div>
+        </div>
+      `;
+
+      const rows = (data.topic_bank || []).map((r) => `
+        <tr><td class="mono">${esc(r.ma_chu_de)}</td><td><strong>${esc(r.ten_chu_de)}</strong></td><td class="num">${esc(r.san_sang)}</td><td class="num">${esc(r.san_sang_de)}</td><td class="num">${esc(r.san_sang_tb)}</td><td class="num">${esc(r.san_sang_kho)}</td></tr>
+      `).join("");
+      document.getElementById("ov-topic-table").innerHTML = `
+        <table><thead><tr><th>${esc(c.code)}</th><th>${esc(c.name)}</th><th class="num">${esc(c.ready)}</th><th class="num">${esc(tr.levels.de)}</th><th class="num">${esc(tr.levels.trung_binh)}</th><th class="num">${esc(tr.levels.kho)}</th></tr></thead><tbody>${rows}</tbody></table>
+      `;
+    }
+
+    function renderOvMatrix() {
+      if (!S.overview) return;
+      const tr = t(), c = tr.cols;
+      const id = Number(document.getElementById("ov-mx-select").value);
+      const m = (S.overview.matrices || []).find((x) => Number(x.ma_tran_id) === id);
+      if (!m) return;
+
+      document.getElementById("ov-mx-meta").innerHTML = `
+        <div class="meta-strip">
+          <div class="meta-items">
+            <strong>${esc(m.ma_ky_thi)}</strong>
+            <span class="meta-sep">·</span>
+            <span>${esc(m.tong_so_cau)} ${esc(tr.totalQ)}</span>
+            <span class="meta-sep">·</span>
+            <span>${esc(m.thoi_gian_lam_bai)} ${esc(tr.min)}</span>
+            <span class="meta-sep">·</span>
+            <span>${esc(m.diem_toi_da)} ${esc(tr.pts)}</span>
+          </div>
+          <span class="badge b-teal"><span class="dot"></span>${esc(tr.maxNonOverlap)}: ${esc(m.so_de_toi_da_khong_trung)} ${esc(tr.examsUnit)}</span>
+        </div>
+      `;
+
+      // Group 15 cells into 5 crisp Topic rows!
+      const grouped = new Map();
+      (m.cells || []).forEach((x) => {
+        if (!grouped.has(x.ma_chu_de)) {
+          grouped.set(x.ma_chu_de, { code: x.ma_chu_de, name: x.ten_chu_de, de: null, trung_binh: null, kho: null, totalReq: 0, ok: true });
+        }
+        const g = grouped.get(x.ma_chu_de);
+        g[x.muc_do] = x;
+        g.totalReq += Number(x.so_cau_yeu_cau || 0);
+        if (x.trang_thai_dap_ung !== "DU_NGUON_CAU_HOI") g.ok = false;
+      });
+
+      const fmtCell = (cell) => {
+        if (!cell) return `<span style="color:var(--border-strong);">—</span>`;
+        const short = cell.trang_thai_dap_ung !== "DU_NGUON_CAU_HOI";
+        return `<span class="mx-cell ${short ? "short" : ""}"><strong>${esc(cell.so_cau_yeu_cau)}</strong> / ${esc(cell.so_cau_san_sang)}</span>`;
+      };
+
+      const gRows = Array.from(grouped.values()).map((g) => `
+        <tr>
+          <td class="mono" style="width:72px;color:var(--ink-3);">${esc(g.code)}</td>
+          <td><strong>${esc(g.name)}</strong></td>
+          <td class="center">${fmtCell(g.de)}</td>
+          <td class="center">${fmtCell(g.trung_binh)}</td>
+          <td class="center">${fmtCell(g.kho)}</td>
+          <td class="num"><strong>${esc(g.totalReq)}</strong></td>
+          <td class="center">${g.ok ? `<span class="badge b-ok"><span class="dot"></span>${esc(tr.enough)}</span>` : `<span class="badge b-bad"><span class="dot"></span>${esc(tr.lack)}</span>`}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("ov-mx-grouped").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>${esc(c.code)}</th>
+              <th>${esc(c.name)}</th>
+              <th class="center">${esc(tr.levels.de)}</th>
+              <th class="center">${esc(tr.levels.trung_binh)}</th>
+              <th class="center">${esc(tr.levels.kho)}</th>
+              <th class="num">${esc(tr.sumCol)}</th>
+              <th class="center">${esc(c.st)}</th>
+            </tr>
+          </thead>
+          <tbody>${gRows || `<tr><td colspan="7" class="empty">${esc(tr.noData)}</td></tr>`}</tbody>
+        </table>
+      `;
+
+      // Detailed 15-row table inside collapsible
+      const dRows = (m.cells || []).map((x) => `
+        <tr>
+          <td class="mono">${esc(x.ma_chu_de)}</td>
+          <td>${esc(x.ten_chu_de)}</td>
+          <td>${lvlBadge(x.muc_do)}</td>
+          <td class="num"><strong>${esc(x.so_cau_yeu_cau)}</strong></td>
+          <td class="num">${esc(x.so_cau_san_sang)}</td>
+          <td class="num">${esc(x.so_de_toi_da_khong_trung)}</td>
+          <td>${x.trang_thai_dap_ung === "DU_NGUON_CAU_HOI" ? `<span class="badge b-ok">${esc(tr.enough)}</span>` : `<span class="badge b-bad">${esc(tr.lack)}</span>`}</td>
+        </tr>
+      `).join("");
+      document.getElementById("ov-mx-table").innerHTML = `
+        <table><thead><tr><th>${esc(c.code)}</th><th>${esc(c.name)}</th><th>${esc(c.lvl)}</th><th class="num">${esc(c.req)}</th><th class="num">${esc(c.ready)}</th><th class="num">${esc(c.max)}</th><th>${esc(c.st)}</th></tr></thead><tbody>${dRows}</tbody></table>
+      `;
+    }
+
+    // TAB 2
+    document.getElementById("btn-gen-1").addEventListener("click", async () => {
+      const id = Number(document.getElementById("gen-mx-select").value || 1);
+      const b = document.getElementById("btn-gen-1"); b.disabled = true; setMsg("gen-msg", "", "");
+      try {
+        S.preview = await api("/api/generate-preview", { method: "POST", body: JSON.stringify({ ma_tran_id: id }) });
+        S.batch5 = null; S.saved5 = null; renderPreview(S.preview);
+      } catch (e) { setMsg("gen-msg", "bad", `${esc(t().genErr)}: ${esc(e.message)}`); }
+      finally { b.disabled = false; }
+    });
+
+    document.getElementById("btn-gen-5").addEventListener("click", async () => {
+      const id = Number(document.getElementById("gen-mx-select").value || 1);
+      const b = document.getElementById("btn-gen-5"); b.disabled = true; setMsg("gen-msg", "", "");
+      try {
+        S.batch5 = await api("/api/generate-batch-5", { method: "POST", body: JSON.stringify({ ma_tran_id: id }) });
+        S.preview = null; S.saved5 = null; S.expandLan = null; renderBatch5(S.batch5);
+      } catch (e) { setMsg("gen-msg", "bad", `${esc(t().genErr)}: ${esc(e.message)}`); }
+      finally { b.disabled = false; }
+    });
+
+    function qCardsHtml(qs, showAns) {
+      return (qs || []).map((q) => `
+        <div class="q-card">
+          <div class="q-top">
+            <span class="q-num">${esc(q.thu_tu_cau)}. <span style="font-weight:500;color:var(--ink-3);">${esc(q.ma_chu_de)}</span> ${lvlBadge(q.muc_do)}</span>
+            <span class="mono">#${esc(q.cau_hoi_id)} · ${esc(q.diem_cau)}</span>
+          </div>
+          <div class="q-text">${esc(q.noi_dung)}</div>
+          <div class="opts">
+            ${["A", "B", "C", "D"].map((k) => {
+              const right = showAns && q.dap_an_dung === k;
+              return `<div class="opt ${right ? "right" : ""}"><span class="opt-k">${k}</span><span>${esc(q["dap_an_" + k.toLowerCase()])}</span></div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPreview(d) {
+      const tr = t(), c = tr.cols, m = d.matrix || {}, s = d.summary || {};
+      const rows = (d.cell_compliance || []).map((x) => `
+        <tr><td class="mono">${esc(x.ma_chu_de)}</td><td>${lvlBadge(x.muc_do)}</td><td class="num">${esc(x.so_cau_yeu_cau)}</td><td class="num">${esc(x.so_cau_thuc_te)}</td><td>${x.khop_ma_tran ? `<span class="badge b-ok">${esc(tr.matchTag)}</span>` : `<span class="badge b-bad">${esc(tr.mismatch)}</span>`}</td></tr>
+      `).join("");
+      document.getElementById("gen-body").innerHTML = `
+        <div class="card">
+          <div class="row" style="justify-content:space-between;">
+            <div><strong>${esc(m.ma_ky_thi)}</strong> · ${esc(s.tong_so_cau)} ${esc(tr.cols.qCnt)} · ${esc(s.tong_diem)} ${esc(tr.pts)}</div>
+            <div class="row">
+              <span class="badge ${s.all_cells_matched ? "b-ok" : "b-bad"}"><span class="dot"></span>${esc(s.all_cells_matched ? tr.match100 : tr.mismatch)}</span>
+              <label class="sql-toggle"><input type="checkbox" id="chk-prev-ans" ${S.showAns ? "checked" : ""} /><span>${esc(tr.showAns)}</span></label>
+            </div>
+          </div>
+          <details class="fold">
+            <summary>${esc(tr.cellFold)}</summary>
+            <div class="table-wrap"><table><thead><tr><th>${esc(c.code)}</th><th>${esc(c.lvl)}</th><th class="num">${esc(c.req)}</th><th class="num">${esc(c.actual)}</th><th>${esc(c.res)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+          </details>
+        </div>
+        <div class="q-list" id="prev-q-list">${qCardsHtml(d.questions, S.showAns)}</div>
+      `;
+      document.getElementById("chk-prev-ans").addEventListener("change", (e) => {
+        S.showAns = e.target.checked;
+        document.getElementById("prev-q-list").innerHTML = qCardsHtml(d.questions, S.showAns);
+      });
+    }
+
+    function renderBatch5(d) {
+      const tr = t(), c = tr.cols, m = d.matrix || {}, cp = d.comparison || {}, exs = d.exams || [], ov = d.pairwise_overlap || [];
+      const rows = exs.map((e) => {
+        const cb = e.cell_breakdown || [], ok = cb.filter((b) => b.khop).length;
+        return `
+          <tr>
+            <td><strong>#${esc(e.lan_sinh)}</strong></td>
+            <td class="num">${esc(e.tong_so_cau)}</td>
+            <td class="num">${esc(e.so_cau_de)} / ${esc(e.so_cau_tb)} / ${esc(e.so_cau_kho)}</td>
+            <td><span class="badge ${ok === cb.length ? "b-ok" : "b-bad"}">${ok}/${cb.length}</span></td>
+            <td><button type="button" class="btn btn-line btn-sm btn-exp" data-lan="${esc(e.lan_sinh)}">${S.expandLan === e.lan_sinh ? esc(tr.closeExam) : esc(tr.viewExam)}</button></td>
+          </tr>
+        `;
+      }).join("");
+      const omap = {}; ov.forEach((p) => { omap[`${p.exam_a}-${p.exam_b}`] = p.shared_count; });
+      const ovRows = exs.map((a) => `<tr><th>#${a.lan_sinh}</th>${exs.map((b) => `<td class="center" style="${a.lan_sinh === b.lan_sinh ? "background:var(--subtle);font-weight:700;" : ""}">${omap[`${a.lan_sinh}-${b.lan_sinh}`] ?? "-"}</td>`).join("")}</tr>`).join("");
+
+      const savedHtml = S.saved5 ? `
+        <div class="msg msg-ok" style="margin-top:12px;">
+          <div>${tr.saved5(S.saved5.prefix, S.saved5.so_de_da_tao)}</div>
+          <div class="row" style="margin-top:8px;">
+            ${(S.saved5.saved_exams || []).map((se) => `<button type="button" class="btn btn-line btn-sm btn-go-ex" data-id="${esc(se.de_thi_id)}">${esc(se.ma_de)} · ${esc(tr.takeNow)}</button>`).join("")}
+          </div>
+        </div>
+      ` : "";
+      const exp = exs.find((x) => x.lan_sinh === S.expandLan);
+      const expHtml = exp ? `<div class="q-list" style="margin-top:14px;">${qCardsHtml(exp.questions, S.showAns)}</div>` : "";
+
+      document.getElementById("gen-body").innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div><strong>${esc(m.ma_ky_thi)}</strong> · 5 ${esc(c.exam)} · ${esc(cp.distinct_questions_used)} unique <span class="badge ${cp.all_compliant ? "b-ok" : "b-bad"}" style="margin-left:6px;"><span class="dot"></span>${esc(cp.all_compliant ? tr.match100 : tr.mismatch)}</span></div>
+            <button type="button" class="btn btn-accent" id="btn-save-5">${esc(tr.btnSave5)}</button>
+          </div>
+          ${savedHtml}
+          <div class="table-wrap"><table><thead><tr><th>${esc(c.exam)}</th><th class="num">${esc(c.qCnt)}</th><th class="num">${esc(c.dist)}</th><th>${esc(c.cells)}</th><th>${esc(c.act)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <details class="fold">
+            <summary>${esc(tr.overlapFold)}</summary>
+            <div class="table-wrap" style="max-width:460px;"><table><thead><tr><th>#</th>${exs.map((e) => `<th class="center">#${e.lan_sinh}</th>`).join("")}</tr></thead><tbody>${ovRows}</tbody></table></div>
+          </details>
+        </div>
+        ${expHtml}
+      `;
+      document.getElementById("btn-save-5").addEventListener("click", async () => {
+        const id = Number(document.getElementById("gen-mx-select").value || 1);
+        const btn = document.getElementById("btn-save-5"); btn.disabled = true;
+        try {
+          S.saved5 = await api("/api/save-batch-5", { method: "POST", body: JSON.stringify({ ma_tran_id: id }) });
+          toast(tr.saved5(S.saved5.prefix, S.saved5.so_de_da_tao).replace(/<[^>]+>/g, ""));
+          renderBatch5(S.batch5); loadOverview(); if (S.examsCtx) loadExamsCtx();
+        } catch (e) { setMsg("gen-msg", "bad", esc(e.message)); }
+        finally { btn.disabled = false; }
+      });
+      document.querySelectorAll(".btn-exp").forEach((b) => b.addEventListener("click", () => {
+        const l = Number(b.dataset.lan); S.expandLan = S.expandLan === l ? null : l; renderBatch5(S.batch5);
+      }));
+      document.querySelectorAll(".btn-go-ex").forEach((b) => b.addEventListener("click", async () => {
+        switchTab("exam"); if (!S.examsCtx) await loadExamsCtx();
+        const exSel = document.getElementById("setup-exam"); if (exSel) exSel.value = b.dataset.id;
+      }));
+    }
+
+    // TAB 3: SUPERVISED ANTI-CHEAT EXAM ROOM
+    document.getElementById("btn-toggle-history").addEventListener("click", () => {
+      S.showHistory = !S.showHistory;
+      document.getElementById("ex-history-wrap").style.display = S.showHistory ? "block" : "none";
+      document.getElementById("btn-toggle-history").textContent = S.showHistory ? t().hideHistory : t().toggleHistory;
+    });
+    document.getElementById("btn-att-reload").addEventListener("click", loadExamsCtx);
+
+    async function loadExamsCtx() {
+      try {
+        S.examsCtx = await api("/api/exams");
+        renderExamStage(); renderHistory(S.examsCtx.recent_attempts || []);
+      } catch (e) { setMsg("ex-msg", "bad", esc(e.message)); }
+    }
+
+    function stopExamMonitors() {
+      if (S.timerId) { clearInterval(S.timerId); S.timerId = null; }
+      document.body.classList.remove("exam-locked");
+    }
+
+    function startExamTimer() {
+      stopExamMonitors();
+      document.body.classList.add("exam-locked");
+      S.timerId = setInterval(() => {
+        if (!S.session || S.graded) { stopExamMonitors(); return; }
+        S.remainingSec -= 1;
+        const el = document.getElementById("live-timer");
+        if (el) { el.textContent = fmtTime(S.remainingSec); el.classList.toggle("urgent", S.remainingSec <= 120); }
+        if (S.remainingSec <= 0) {
+          stopExamMonitors(); toast(t().autoSubmitTimeout, true);
+          submitSupervised("Het thoi gian lam bai - tu dong nop");
+        }
+      }, 1000);
+    }
+
+    async function recordViolation(code, desc) {
+      if (!S.session || S.graded || S.submitting) return;
+      const now = Date.now();
+      if (now - S.lastVioAt < 1200) return;
+      S.lastVioAt = now;
+      try {
+        const res = await api("/api/log-violation", {
+          method: "POST",
+          body: JSON.stringify({ bai_lam_id: S.session.bai_lam_id, loai_vi_pham: code, mo_ta: desc }),
+        });
+        S.session.so_lan_vi_pham = res.so_lan_vi_pham;
+        const vBadge = document.getElementById("vio-badge");
+        const bar = document.getElementById("shield-bar");
+        if (vBadge) {
+          vBadge.textContent = t().violations(res.so_lan_vi_pham, res.max_vi_pham);
+          vBadge.className = `badge ${res.so_lan_vi_pham > 0 ? "b-bad" : "b-teal"}`;
+        }
+        if (bar && res.so_lan_vi_pham > 0) bar.classList.add("warn");
+        if (res.must_auto_submit) {
+          toast(t().autoSubmitViolation, true);
+          await submitSupervised(`Tu dong nop do vi pham quy che (${code}) ${res.so_lan_vi_pham}/${res.max_vi_pham}`);
+        } else {
+          toast(t().warnViolation(res.so_lan_vi_pham, res.max_vi_pham), true);
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && S.session && !S.graded) recordViolation("ROI_TAB", "Chuyen sang tab trinh duyet khac");
+    });
+    window.addEventListener("blur", () => {
+      if (S.session && !S.graded) recordViolation("MAT_FOCUS", "Roi khoi cua so bai thi");
+    });
+    document.addEventListener("copy", (e) => {
+      if (S.session && !S.graded) { e.preventDefault(); recordViolation("COPY_PASTE", "Co tinh sao chep noi dung cau hoi"); }
+    });
+    document.addEventListener("contextmenu", (e) => {
+      if (S.session && !S.graded) { e.preventDefault(); recordViolation("CHUOT_PHAI", "Mo menu chuot phai trong gio thi"); }
+    });
+
+    function renderExamStage() {
+      const tr = t(), stage = document.getElementById("ex-stage");
+      if (!S.session && !S.graded) {
+        const ctx = S.examsCtx;
+        if (!ctx) { stage.innerHTML = `<div class="card"><div class="empty">...</div></div>`; return; }
+        stage.innerHTML = `
+          <div class="exam-setup">
+            <h2 style="margin:0 0 4px;font-size:18px;">${esc(tr.setupTitle)}</h2>
+            <p class="page-sub" style="margin-bottom:18px;">${esc(tr.setupSub)}</p>
+            <div class="field">
+              <label for="setup-sv">${esc(tr.lblStudent)}</label>
+              <select id="setup-sv">${(ctx.students || []).map((s) => `<option value="${esc(s.sinh_vien_id)}">${esc(s.ma_sv)} — ${esc(s.ho_ten)}</option>`).join("")}</select>
+            </div>
+            <div class="field">
+              <label for="setup-exam">${esc(tr.lblExam)}</label>
+              <select id="setup-exam">${(ctx.exams || []).map((e) => `<option value="${esc(e.de_thi_id)}">${esc(e.ma_de)} — ${esc(e.ten_de_thi)} (${esc(e.tong_so_cau)} ${esc(tr.cols.qCnt)})</option>`).join("")}</select>
+            </div>
+            <div class="rules-list">
+              <strong style="display:block;margin-bottom:6px;color:var(--ink);">${esc(tr.rulesTitle)}</strong>
+              ${tr.rules.map((r) => `<div><span>•</span><span>${esc(r)}</span></div>`).join("")}
+            </div>
+            <button type="button" class="btn btn-accent" id="btn-start-session" style="width:100%;height:40px;">${esc(tr.btnStartExam)}</button>
+          </div>
+        `;
+        document.getElementById("btn-start-session").addEventListener("click", startSession);
+        return;
+      }
+
+      const ses = S.session, qs = S.sessionQs, res = S.graded;
+      const resMap = {}; if (res && Array.isArray(res.details)) res.details.forEach((d) => { resMap[d.cau_hoi_id] = d; });
+      const vCount = ses ? ses.so_lan_vi_pham : 0, vMax = ses ? ses.max_vi_pham : 3;
+
+      const scoreHtml = res ? `
+        <div class="score-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ok);">${esc(tr.scoreLabel)} · #${esc(res.bai_lam_id)}</div>
+              <div class="score-big">${esc(res.tong_diem)} <span style="font-size:15px;color:var(--ink-3);font-weight:500;">/ ${esc(res.attempt.diem_toi_da)}</span></div>
+            </div>
+            ${gradeBadge(res.xep_loai)}
+          </div>
+          <div style="font-size:13px;color:var(--ink-2);margin-top:8px;">${esc(tr.correctLabel(res.so_cau_dung, res.attempt.tong_so_cau))} · ${esc(tr.scale10(res.attempt.diem_quy_doi_10))}</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:4px;">${esc(tr.violations(res.attempt.so_lan_vi_pham || 0, 3))}</div>
+          <button type="button" class="btn btn-line btn-sm" id="btn-new-attempt" style="width:100%;margin-top:12px;">${esc(tr.newAttempt)}</button>
+        </div>
+      ` : "";
+
+      const shieldHtml = !res && ses ? `
+        <div class="shield-bar ${vCount > 0 ? "warn" : ""}" id="shield-bar">
+          <div class="row">
+            <span class="badge b-teal"><span class="dot"></span>${esc(tr.shieldActive)}</span>
+            <span class="badge ${vCount > 0 ? "b-bad" : "b-gray"}" id="vio-badge">${esc(tr.violations(vCount, vMax))}</span>
+            <span style="font-size:12.5px;color:var(--ink-2);"><strong>${esc(ses.ma_de)}</strong> · ${esc(ses.ma_sv)}</span>
+          </div>
+          <div class="timer-display ${S.remainingSec <= 120 ? "urgent" : ""}" id="live-timer">${fmtTime(S.remainingSec)}</div>
+        </div>
+      ` : "";
+
+      const qHtml = qs.map((q) => {
+        const g = resMap[q.cau_hoi_id];
+        const picked = S.sessionAns[String(q.cau_hoi_id)] || "";
+        const cardCls = g ? (g.dung_sai ? "q-card ok" : "q-card bad") : "q-card";
+        const noteHtml = g ? `
+          <div class="q-note">
+            <span class="badge ${g.dung_sai ? "b-ok" : "b-bad"}">${g.dung_sai ? "+" + esc(g.diem_dat_duoc) : "0"}</span>
+            · ${esc(tr.yourAns)}: <strong>${esc(g.dap_an_chon || tr.blank)}</strong>
+            · ${esc(tr.keyAns)}: <strong>${esc(g.dap_an_dung)}</strong>
+            ${g.giai_thich ? `<div style="margin-top:4px;">${esc(tr.explain)}: ${esc(g.giai_thich)}</div>` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <div class="${cardCls} exam-protected" id="ses-q-${esc(q.cau_hoi_id)}">
+            <div class="q-top">
+              <span class="q-num">${esc(q.thu_tu_hien_thi)}. ${lvlBadge(q.muc_do)}</span>
+              <span>${esc(q.diem_cau)}</span>
+            </div>
+            <div class="q-text">${esc(q.noi_dung)}</div>
+            <div class="opts">
+              ${["A", "B", "C", "D"].map((k) => {
+                const isSel = picked === k;
+                let cls = "opt";
+                if (!g && isSel) cls += " sel";
+                if (g && isSel) cls += g.dung_sai ? " right" : " wrong";
+                return `<label class="${cls}"><input type="radio" name="sq_${esc(q.cau_hoi_id)}" value="${k}" ${isSel ? "checked" : ""} ${g ? "disabled" : ""} /><span class="opt-k">${k}</span><span>${esc(q["dap_an_" + k.toLowerCase()])}</span></label>`;
+              }).join("")}
+            </div>
+            ${noteHtml}
+          </div>
+        `;
+      }).join("");
+
+      const omrPills = qs.map((q) => {
+        const g = resMap[q.cau_hoi_id];
+        const done = Boolean(S.sessionAns[String(q.cau_hoi_id)]);
+        const cls = g ? (g.dung_sai ? "omr-i ok" : "omr-i bad") : (done ? "omr-i done" : "omr-i");
+        return `<button type="button" class="${cls}" data-go="${esc(q.cau_hoi_id)}" id="omr-${esc(q.cau_hoi_id)}">${esc(q.thu_tu_hien_thi)}</button>`;
+      }).join("");
+
+      const doneCnt = Object.values(S.sessionAns).filter(Boolean).length;
+      const pct = qs.length ? Math.round((doneCnt / qs.length) * 100) : 0;
+
+      stage.innerHTML = `
+        ${shieldHtml}
+        <div class="exam-grid">
+          <div class="q-list">${qHtml}</div>
+          <div class="exam-rail">
+            ${scoreHtml}
+            <div class="card" style="padding:16px 18px;margin-bottom:0;">
+              <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+                <strong style="font-size:14px;">${esc(tr.omrTitle)}</strong>
+                <span style="font-size:12px;color:var(--ink-3);" id="omr-cnt">${esc(tr.answered(doneCnt, qs.length))}</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" id="omr-bar" style="width:${pct}%;"></div></div>
+              <div class="omr">${omrPills}</div>
+              ${!res ? `
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-line btn-sm" id="btn-ses-clear">${esc(tr.btnClear)}</button>
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-ses-submit" style="flex:1;">${esc(tr.btnSubmit)}</button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
+        const el = document.getElementById(`ses-q-${b.dataset.go}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }));
+
+      if (res) {
+        document.getElementById("btn-new-attempt").addEventListener("click", () => {
+          stopExamMonitors(); S.session = null; S.sessionQs = []; S.sessionAns = {}; S.graded = null; renderExamStage();
+        });
+        return;
+      }
+
+      document.querySelectorAll("#ex-stage input[type=radio]").forEach((inp) => {
+        inp.addEventListener("change", (ev) => {
+          const qid = ev.target.name.replace("sq_", ""), val = ev.target.value;
+          S.sessionAns[qid] = val; syncOmrUi();
+          api("/api/save-answer", {
+            method: "POST",
+            body: JSON.stringify({ bai_lam_id: S.session.bai_lam_id, cau_hoi_id: Number(qid), choice: val }),
+          }).catch(() => {});
+        });
+      });
+
+      document.getElementById("btn-ses-clear").addEventListener("click", () => {
+        S.sessionAns = {}; document.querySelectorAll("#ex-stage input[type=radio]").forEach((r) => { r.checked = false; }); syncOmrUi();
+      });
+
+      document.getElementById("btn-ses-submit").addEventListener("click", () => {
+        if (confirm(t().confirmSubmit)) submitSupervised();
+      });
+    }
+
+    function syncOmrUi() {
+      const qs = S.sessionQs; let done = 0;
+      qs.forEach((q) => {
+        const val = S.sessionAns[String(q.cau_hoi_id)];
+        if (val) done += 1;
+        const p = document.getElementById(`omr-${q.cau_hoi_id}`);
+        if (p) p.classList.toggle("done", Boolean(val));
+        const card = document.getElementById(`ses-q-${q.cau_hoi_id}`);
+        if (card) card.querySelectorAll("label.opt").forEach((l) => l.classList.toggle("sel", Boolean(l.querySelector("input").checked)));
+      });
+      const cEl = document.getElementById("omr-cnt"), bEl = document.getElementById("omr-bar");
+      if (cEl) cEl.textContent = t().answered(done, qs.length);
+      if (bEl) bEl.style.width = `${qs.length ? Math.round((done / qs.length) * 100) : 0}%`;
+    }
+
+    async function startSession() {
+      const svId = Number(document.getElementById("setup-sv").value);
+      const exId = Number(document.getElementById("setup-exam").value);
+      const btn = document.getElementById("btn-start-session"); btn.disabled = true; setMsg("ex-msg", "", "");
+      try {
+        const data = await api("/api/start-exam", { method: "POST", body: JSON.stringify({ sinh_vien_id: svId, de_thi_id: exId }) });
+        S.session = data.session; S.sessionQs = data.questions || []; S.sessionAns = data.saved_answers || {};
+        S.remainingSec = Number(data.session.remaining_seconds || 0); S.graded = null;
+        renderExamStage(); startExamTimer();
+      } catch (e) { setMsg("ex-msg", "bad", esc(e.message)); }
+      finally { btn.disabled = false; }
+    }
+
+    async function submitSupervised(autoReason = null) {
+      if (!S.session || S.submitting) return;
+      S.submitting = true; stopExamMonitors();
+      const btn = document.getElementById("btn-ses-submit"); if (btn) btn.disabled = true;
+      try {
+        const res = await api("/api/submit-attempt", {
+          method: "POST",
+          body: JSON.stringify({ bai_lam_id: S.session.bai_lam_id, answers: S.sessionAns, auto_reason: autoReason }),
+        });
+        S.graded = res; renderExamStage(); await loadExamsCtx();
+      } catch (e) { setMsg("ex-msg", "bad", esc(e.message)); }
+      finally { S.submitting = false; }
+    }
+
+    function renderHistory(attempts) {
+      const tr = t(), c = tr.cols;
+      const graded = attempts.filter((a) => a.trang_thai === "da_cham");
+      document.getElementById("trig-select").innerHTML = graded.map((a) => `<option value="${esc(a.bai_lam_id)}">#${esc(a.bai_lam_id)} · ${esc(a.ma_sv)} (${esc(a.tong_diem)}/${esc(a.diem_toi_da)})</option>`).join("");
+      const rows = attempts.slice(0, 12).map((a) => `
+        <tr><td class="mono">#${esc(a.bai_lam_id)}</td><td>${esc(a.ma_sv)}</td><td class="mono">${esc(a.ma_de)}</td><td class="num"><strong>${esc(a.tong_diem)}</strong>/${esc(a.diem_toi_da)}</td><td class="num">${Number(a.so_lan_vi_pham || 0) > 0 ? `<span class="badge b-bad">${esc(a.so_lan_vi_pham)}</span>` : "0"}</td><td>${gradeBadge(a.xep_loai)}</td></tr>
+      `).join("");
+      document.getElementById("att-table").innerHTML = `
+        <table><thead><tr><th>ID</th><th>${esc(c.sv)}</th><th>${esc(c.exam)}</th><th class="num">${esc(c.score)}</th><th class="num">${esc(c.vio)}</th><th>${esc(c.rank)}</th></tr></thead><tbody>${rows || `<tr><td colspan="6" class="empty">${esc(tr.noData)}</td></tr>`}</tbody></table>
+      `;
+    }
+
+    function renderTrigRes(res) {
+      document.getElementById("trig-out").innerHTML = res.trigger_blocked
+        ? `<div class="msg msg-warn" style="margin-bottom:0;"><strong>${esc(t().trigOk)}</strong><br /><code class="mono">${esc(res.pg_error)}</code></div>`
+        : `<div class="msg msg-bad" style="margin-bottom:0;">${esc(res.message)}</div>`;
+    }
+    document.getElementById("btn-trig-test").addEventListener("click", async () => {
+      const id = document.getElementById("trig-select").value;
+      try {
+        S.trigRes = await api("/api/submit-attempt", { method: "POST", body: JSON.stringify({ action: "test_trigger", bai_lam_id: id ? Number(id) : null }) });
+        renderTrigRes(S.trigRes);
+      } catch (e) { setMsg("trig-out", "bad", esc(e.message)); }
+    });
+
+    // TAB 4: STATS
+    document.getElementById("st-sub-fn").addEventListener("click", () => switchStSub("fn"));
+    document.getElementById("st-sub-mv").addEventListener("click", () => switchStSub("mv"));
+    function switchStSub(k) {
+      S.stSub = k;
+      document.getElementById("st-sub-fn").classList.toggle("active", k === "fn");
+      document.getElementById("st-sub-mv").classList.toggle("active", k === "mv");
+      document.getElementById("st-panel-fn").style.display = k === "fn" ? "block" : "none";
+      document.getElementById("st-panel-mv").style.display = k === "mv" ? "block" : "none";
+    }
+
+    async function loadStats() {
+      const tp = document.getElementById("st-topic-select").value;
+      try {
+        S.stats = await api(`/api/stats${tp ? `?chu_de_id=${encodeURIComponent(tp)}` : ""}`);
+        setMsg("st-msg", "", ""); renderStats(S.stats);
+      } catch (e) { setMsg("st-msg", "bad", esc(e.message)); }
+    }
+
+    function filterSt(rows) {
+      const kw = S.stSearch.trim().toLowerCase();
+      let list = (rows || []).filter((r) => {
+        if (S.onlyAns && Number(r.so_luot_tra_loi || 0) === 0) return false;
+        if (!kw) return true;
+        return String(r.cau_hoi_id).includes(kw) || (r.ma_chu_de || "").toLowerCase().includes(kw) || (r.ten_chu_de || "").toLowerCase().includes(kw);
+      });
+      if (S.stSort === "asc") list = [...list].sort((a, b) => Number(a.ty_le_dung_pct) - Number(b.ty_le_dung_pct));
+      else if (S.stSort === "desc") list = [...list].sort((a, b) => Number(b.ty_le_dung_pct) - Number(a.ty_le_dung_pct));
+      else if (S.stSort === "attempts") list = [...list].sort((a, b) => Number(b.so_luot_tra_loi) - Number(a.so_luot_tra_loi));
+      return list;
+    }
+
+    function renderStats(d) {
+      const tr = t(), c = tr.cols, s = d.summary || {};
+      const sel = document.getElementById("st-topic-select");
+      sel.innerHTML = `<option value="">${esc(tr.stKpis.q)}</option>` + (d.topics || []).map((x) => `<option value="${esc(x.chu_de_id)}">${esc(x.ma_chu_de)} — ${esc(x.ten_chu_de)}</option>`).join("");
+      sel.value = d.selected_chu_de_id ? String(d.selected_chu_de_id) : "";
+
+      document.getElementById("st-kpis").innerHTML = `
+        <div class="stat-box"><div class="stat-lbl">${esc(tr.stKpis.qLbl)}</div><div class="stat-num">${esc(s.fn_total_questions)}</div><div class="stat-note">${esc(tr.stKpis.qSub(s.fn_answered_questions))}</div></div>
+        <div class="stat-box"><div class="stat-lbl">${esc(tr.stKpis.avg)}</div><div class="stat-num">${esc(s.fn_avg_correct_pct)}%</div><div class="stat-note">${esc(tr.stKpis.avgSub)}</div></div>
+        <div class="stat-box"><div class="stat-lbl">${esc(tr.stKpis.fit)}</div><div class="stat-num">${esc(s.mv_suitable_count)}</div><div class="stat-note">${esc(tr.stKpis.fitSub(s.mv_total_rows))}</div></div>
+        <div class="stat-box"><div class="stat-lbl">${esc(tr.stKpis.rev)}</div><div class="stat-num">${esc(Number(s.mv_harder_count || 0) + Number(s.mv_easier_count || 0))}</div><div class="stat-note">${esc(tr.stKpis.revSub(s.mv_harder_count, s.mv_easier_count))}</div></div>
+      `;
+
+      const fRows = filterSt(d.fn_stats);
+      document.getElementById("st-fn-cnt").textContent = `${fRows.length} / ${(d.fn_stats || []).length}`;
+      document.getElementById("st-fn-table").innerHTML = `
+        <table><thead><tr><th>ID</th><th>${esc(c.code)}</th><th>${esc(c.name)}</th><th>${esc(c.lvl)}</th><th class="num">${esc(c.att)}</th><th class="num">${esc(c.right)}</th><th>${esc(c.pct)}</th></tr></thead>
+        <tbody>${fRows.map((r) => `<tr><td class="mono">#${r.cau_hoi_id}</td><td class="mono">${esc(r.ma_chu_de)}</td><td>${esc(r.ten_chu_de)}</td><td>${lvlBadge(r.muc_do)}</td><td class="num">${r.so_luot_tra_loi}</td><td class="num">${r.so_luot_dung}</td><td><div style="display:flex;align-items:center;gap:8px;min-width:120px;"><div class="bar-bg" style="flex:1;"><div class="bar-fg" style="width:${Math.min(100, Number(r.ty_le_dung_pct || 0))}%;"></div></div><span class="mono">${r.ty_le_dung_pct}%</span></div></td></tr>`).join("") || `<tr><td colspan="7" class="empty">${esc(tr.noData)}</td></tr>`}</tbody></table>
+      `;
+
+      const mRows = filterSt(d.mv_stats);
+      document.getElementById("st-mv-cnt").textContent = `${mRows.length} / ${(d.mv_stats || []).length}`;
+      document.getElementById("st-mv-table").innerHTML = `
+        <table><thead><tr><th>ID</th><th>${esc(c.code)}</th><th>${esc(c.decl)}</th><th class="num">${esc(c.used)}</th><th class="num">${esc(c.rwb)}</th><th class="num">${esc(c.pct)}</th><th>${esc(c.est)}</th><th>${esc(c.eval)}</th></tr></thead>
+        <tbody>${mRows.map((m) => {
+          let ev = tr.evals["Chua danh gia"];
+          if (m.kiem_tra_do_kho === "Phu hop muc do khai bao") ev = tr.evals["Phu hop muc do khai bao"];
+          else if (String(m.kiem_tra_do_kho).startsWith("De hon")) ev = tr.evals["De hon"];
+          else if (String(m.kiem_tra_do_kho).startsWith("Kho hon")) ev = tr.evals["Kho hon"];
+          return `<tr><td class="mono">#${m.cau_hoi_id}</td><td class="mono">${esc(m.ma_chu_de)}</td><td>${lvlBadge(m.muc_do_khai_bao)}</td><td class="num">${m.so_de_su_dung}</td><td class="num">${m.so_luot_tra_loi} (${m.so_luot_dung}/${m.so_luot_sai}/${m.so_luot_bo_trong})</td><td class="num">${m.ty_le_dung_pct}%</td><td>${m.muc_do_thuc_te_uoc_luong === "Chua co du lieu thi" ? "-" : lvlBadge(m.muc_do_thuc_te_uoc_luong)}</td><td><span class="badge ${ev[1]}">${esc(ev[0])}</span></td></tr>`;
+        }).join("") || `<tr><td colspan="8" class="empty">${esc(tr.noData)}</td></tr>`}</tbody></table>
+      `;
+    }
+
+    document.getElementById("st-topic-select").addEventListener("change", loadStats);
+    document.getElementById("st-search").addEventListener("input", (e) => { S.stSearch = e.target.value; if (S.stats) renderStats(S.stats); });
+    document.getElementById("st-sort").addEventListener("change", (e) => { S.stSort = e.target.value; if (S.stats) renderStats(S.stats); });
+    document.getElementById("chk-only-ans").addEventListener("change", (e) => { S.onlyAns = e.target.checked; if (S.stats) renderStats(S.stats); });
+    document.getElementById("btn-st-refresh").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-st-refresh"); btn.disabled = true;
+      try { const res = await api("/api/refresh-mv", { method: "POST", body: "{}" }); await loadStats(); toast(`MV refreshed in ${res.duration_ms} ms`); }
+      catch (e) { setMsg("st-msg", "bad", esc(e.message)); }
+      finally { btn.disabled = false; }
+    });
+
+    applyI18n();
+    loadOverview();
+  </script>
+</body>
+</html>
