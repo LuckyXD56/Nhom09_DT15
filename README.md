@@ -14,10 +14,9 @@
   7. `07_tests.sql` — Bộ kiểm thử hợp lệ/vi phạm và chứng minh 5 đề sinh từ cùng ma trận `MT_GK_2026`.
   8. `README.md` — Hướng dẫn cài đặt, chạy bằng `psql` / `pgAdmin 4`, sao lưu `pg_dump -Fc` và phục hồi `pg_restore`.
 - `backup/dt15_trac_nghiem.backup` — Tệp sao lưu tạo bằng `pg_dump -Fc`.
-- `docs/` — Báo cáo (`BaoCao_DT15.pdf`/`.docx`/`.md`), Slide (`Slide_DT15.pptx`/`.pdf`), Nhật ký nhóm (`NhatKy_Nhom.pdf`/`.docx`/`.md`), và ERD (`erd_dt15.png`).
+- `docs/` — Báo cáo (`BaoCao_DT15.pdf`, `BaoCao_DT15.docx`), Slide (`Slide_DT15.pptx`, `Slide_DT15.pdf`), Nhật ký nhóm (`NhatKy_Nhom.pdf`, `NhatKy_Nhom.docx`), và ERD (`erd_dt15.png`).
 - `minh_chung/` — 5 ảnh minh chứng kết quả chạy thực tế trên PostgreSQL 18 và Web Demo.
 - `web/` & `Mo_Web_Demo.bat` — Giao diện Web Demo song ngữ (Việt / Thái) kết nối trực tiếp PostgreSQL 18.
-- `Nhom09_DT15.zip` — Gói nén nộp bài hoàn chỉnh.
 
 ## Chạy nhanh Web Demo
 

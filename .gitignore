@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
 *.tmp
+*.zip
 .DS_Store
 Thumbs.db
-dt15_v2/
