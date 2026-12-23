@@ -22,7 +22,7 @@
 --      nếu khai báo STABLE hoặc IMMUTABLE, PostgreSQL có thể cache/tối ưu hóa
 --      và trả về kết quả lặp lại hoặc không nhất quán giữa các lần gọi.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO3]
+-- Tac gia: Phimmasone Khamphouvanh (3120224192)
 CREATE OR REPLACE FUNCTION fn_sinh_de_theo_ma_tran(p_ma_tran_id INT)
 RETURNS TABLE (
     thu_tu_cau  INT,
@@ -161,7 +161,7 @@ COMMENT ON FUNCTION fn_sinh_de_theo_ma_tran(INT) IS
 --      quán; tuy nhiên không thể dùng IMMUTABLE vì kết quả phụ thuộc dữ liệu
 --      trong bảng và có thể thay đổi giữa các giao dịch khác nhau.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO3]
+-- Tac gia: Phimmasone Khamphouvanh (3120224192)
 CREATE OR REPLACE FUNCTION fn_cham_diem_bai_lam(p_bai_lam_id INT)
 RETURNS NUMERIC(6,2)
 LANGUAGE plpgsql
@@ -218,7 +218,7 @@ COMMENT ON FUNCTION fn_cham_diem_bai_lam(INT) IS
 --      trong phạm vi một câu lệnh SQL hoặc giao dịch nhưng thay đổi khi có thêm
 --      bài làm mới được nộp/chấm, nên STABLE là mức chính xác nhất.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO3]
+-- Tac gia: Phimmasone Khamphouvanh (3120224192)
 CREATE OR REPLACE FUNCTION fn_thong_ke_ty_le_dung_cau_hoi(
     p_chu_de_id INT DEFAULT NULL
 )
@@ -301,7 +301,7 @@ COMMENT ON FUNCTION fn_thong_ke_ty_le_dung_cau_hoi(INT) IS
 --      trường. Với cùng cặp đầu vào, hàm luôn trả về đúng một chuỗi xếp loại,
 --      giúp bộ tối ưu PostgreSQL thực hiện constant-folding hoặc dùng trong index.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO3]
+-- Tac gia: Phimmasone Khamphouvanh (3120224192)
 CREATE OR REPLACE FUNCTION fn_quy_doi_xep_loai(
     p_diem          NUMERIC,
     p_diem_toi_da   NUMERIC DEFAULT 10.00

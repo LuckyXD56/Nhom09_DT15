@@ -28,7 +28,7 @@
 -- ============================================================================
 DROP PROCEDURE IF EXISTS sp_tao_de_tu_ma_tran;
 
--- Tac gia: [Thanh vien nhom - CLO2]
+-- Tac gia: Vongsena Sauphasith (3120224186)
 CREATE OR REPLACE PROCEDURE sp_tao_de_tu_ma_tran(
     IN p_ma_tran_id INT,
     IN p_ma_de VARCHAR,
@@ -216,7 +216,7 @@ $$;
 -- ============================================================================
 DROP PROCEDURE IF EXISTS sp_nop_bai_va_cham_diem;
 
--- Tac gia: [Thanh vien nhom - CLO2]
+-- Tac gia: Vongsena Sauphasith (3120224186)
 CREATE OR REPLACE PROCEDURE sp_nop_bai_va_cham_diem(
     IN p_bai_lam_id INT,
     OUT p_tong_diem NUMERIC,
@@ -335,7 +335,7 @@ $$;
 -- ============================================================================
 DROP PROCEDURE IF EXISTS sp_tao_hang_loat_de_thi;
 
--- Tac gia: [Thanh vien nhom - CLO2]
+-- Tac gia: Vongsena Sauphasith (3120224186)
 CREATE OR REPLACE PROCEDURE sp_tao_hang_loat_de_thi(
     IN p_ma_tran_id INT,
     IN p_tien_to_ma_de VARCHAR,

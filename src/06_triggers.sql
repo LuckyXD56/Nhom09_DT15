@@ -18,7 +18,7 @@
 --    - Khi INSERT hoac UPDATE doi cau_hoi_id/bai_lam_id: bat buoc cau hoi phai
 --      nam trong danh sach cau hoi cua de thi thuoc bai lam do.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE OR REPLACE FUNCTION fn_trg_kiem_tra_chi_tiet_bai_lam()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -118,7 +118,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_kiem_tra_chi_tiet_bai_lam ON chi_tiet_bai_lam;
 
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE TRIGGER trg_kiem_tra_chi_tiet_bai_lam
 BEFORE INSERT OR UPDATE OR DELETE ON chi_tiet_bai_lam
 FOR EACH ROW
@@ -135,7 +135,7 @@ EXECUTE FUNCTION fn_trg_kiem_tra_chi_tiet_bai_lam();
 --      + Tu dong gan NEW.ngay_cap_nhat := NOW() cho moi lenh UPDATE hop le
 --        (gan truc tiep tren NEW trong BEFORE trigger nen khong gay de quy).
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE OR REPLACE FUNCTION fn_trg_bao_ve_cau_hoi()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -175,7 +175,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_bao_ve_cau_hoi ON cau_hoi;
 
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE TRIGGER trg_bao_ve_cau_hoi
 BEFORE UPDATE OR DELETE ON cau_hoi
 FOR EACH ROW
@@ -191,7 +191,7 @@ EXECUTE FUNCTION fn_trg_bao_ve_cau_hoi();
 --    - Khong gay de quy vo han vi chi UPDATE bang de_thi (khong tac dong lai
 --      bang de_thi_cau_hoi) va bo qua UPDATE neu gia tri khong doi.
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE OR REPLACE FUNCTION fn_trg_dong_bo_de_thi()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -236,7 +236,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_dong_bo_de_thi ON de_thi_cau_hoi;
 
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE TRIGGER trg_dong_bo_de_thi
 AFTER INSERT OR UPDATE OR DELETE ON de_thi_cau_hoi
 FOR EACH ROW
@@ -253,7 +253,7 @@ EXECUTE FUNCTION fn_trg_dong_bo_de_thi();
 --      tong_diem <= diem_toi_da và so_cau_dung <= tong_so_cau.
 --    - DELETE: Chặn xóa bài làm đã chấm điểm ('da_cham').
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE OR REPLACE FUNCTION fn_trg_bao_ve_bai_lam()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -344,7 +344,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_bao_ve_bai_lam ON bai_lam;
 
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE TRIGGER trg_bao_ve_bai_lam
 BEFORE INSERT OR UPDATE OR DELETE ON bai_lam
 FOR EACH ROW
@@ -355,7 +355,7 @@ EXECUTE FUNCTION fn_trg_bao_ve_bai_lam();
 -- 5. TRIGGER 5: Tự động đếm số lần vi phạm quy chế thi
 --    (AFTER INSERT trên nhat_ky_giam_sat)
 -- ============================================================================
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE OR REPLACE FUNCTION fn_trg_cap_nhat_vi_pham_bai_lam()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -372,7 +372,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_cap_nhat_vi_pham_bai_lam ON nhat_ky_giam_sat;
 
--- Tac gia: [Thanh vien nhom - CLO4]
+-- Tac gia: Silaphet Thit (3120224188)
 CREATE TRIGGER trg_cap_nhat_vi_pham_bai_lam
 AFTER INSERT ON nhat_ky_giam_sat
 FOR EACH ROW
