@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: nhom09-dt15-quiz
+    runtime: docker
+    plan: free
+    region: singapore
+    envVars:
+      - key: DATABASE_URL
+        sync: false

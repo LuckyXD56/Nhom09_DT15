@@ -1,0 +1,13 @@
+.git
+.gitignore
+docs/
+minh_chung/
+backup/
+*.zip
+*.pdf
+*.docx
+*.pptx
+*.png
+__pycache__/
+*.pyc
+Mo_Web_Demo.bat

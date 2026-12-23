@@ -11,6 +11,7 @@ import json
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -23,17 +24,27 @@ from urllib.parse import parse_qs, urlparse
 BASE_DIR = Path(__file__).resolve().parent
 INDEX_HTML_PATH = BASE_DIR / "index.html"
 
-PSQL_PATH = os.environ.get(
-    "PSQL_PATH", r"C:\Program Files\PostgreSQL\18\bin\psql.exe"
-)
+def _detect_psql() -> str:
+    env_psql = os.environ.get("PSQL_PATH")
+    if env_psql:
+        return env_psql
+    found = shutil.which("psql")
+    if found:
+        return found
+    return r"C:\Program Files\PostgreSQL\18\bin\psql.exe"
+
+
+PSQL_PATH = _detect_psql()
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 PG_HOST = os.environ.get("PGHOST", "localhost")
 PG_PORT = os.environ.get("PGPORT", "5432")
 PG_USER = os.environ.get("PGUSER", "postgres")
 PG_DB = os.environ.get("PGDATABASE", "dt15_thi_trac_nghiem")
 PG_PASSWORD = os.environ.get("PGPASSWORD", "Mm938308")
 
-SERVER_HOST = os.environ.get("WEB_HOST", "127.0.0.1")
-SERVER_PORT = int(os.environ.get("WEB_PORT", "8765"))
+_IS_CLOUD = bool(os.environ.get("PORT") or DATABASE_URL)
+SERVER_HOST = os.environ.get("WEB_HOST") or ("0.0.0.0" if _IS_CLOUD else "127.0.0.1")
+SERVER_PORT = int(os.environ.get("PORT") or os.environ.get("WEB_PORT") or "8765")
 
 VALID_CHOICES = {"A", "B", "C", "D"}
 VALID_VIOLATIONS = {
@@ -85,31 +96,42 @@ def sql_quote(text: str) -> str:
 
 
 def run_psql(sql: str, timeout: int = 30) -> str:
-    """Thuc thi SQL qua psql.exe voi PGCLIENTENCODING=UTF8 va ON_ERROR_STOP=1."""
-    if not Path(PSQL_PATH).exists():
-        raise DatabaseError(f"Khong tim thay psql.exe tai: {PSQL_PATH}")
+    """Thuc thi SQL qua psql voi PGCLIENTENCODING=UTF8 va ON_ERROR_STOP=1."""
+    if not (Path(PSQL_PATH).exists() or shutil.which(PSQL_PATH)):
+        raise DatabaseError(f"Khong tim thay psql tai: {PSQL_PATH}")
 
     env = os.environ.copy()
-    env["PGPASSWORD"] = PG_PASSWORD
     env["PGCLIENTENCODING"] = "UTF8"
-
-    cmd = [
-        PSQL_PATH,
-        "-h",
-        PG_HOST,
-        "-p",
-        str(PG_PORT),
-        "-U",
-        PG_USER,
-        "-d",
-        PG_DB,
-        "-X",
-        "-q",
-        "-t",
-        "-A",
-        "-v",
-        "ON_ERROR_STOP=1",
-    ]
+    if DATABASE_URL:
+        cmd = [
+            PSQL_PATH,
+            DATABASE_URL,
+            "-X",
+            "-q",
+            "-t",
+            "-A",
+            "-v",
+            "ON_ERROR_STOP=1",
+        ]
+    else:
+        env["PGPASSWORD"] = PG_PASSWORD
+        cmd = [
+            PSQL_PATH,
+            "-h",
+            PG_HOST,
+            "-p",
+            str(PG_PORT),
+            "-U",
+            PG_USER,
+            "-d",
+            PG_DB,
+            "-X",
+            "-q",
+            "-t",
+            "-A",
+            "-v",
+            "ON_ERROR_STOP=1",
+        ]
 
     try:
         proc = subprocess.run(
@@ -1708,9 +1730,10 @@ def main() -> None:
     """Khoi dong ThreadingHTTPServer cho DT15 Web Demo."""
     ThreadingHTTPServer.allow_reuse_address = True
     server = ThreadingHTTPServer((SERVER_HOST, SERVER_PORT), DT15RequestHandler)
+    db_label = "DATABASE_URL" if DATABASE_URL else f"{PG_HOST}:{PG_PORT}/{PG_DB}"
     print(
         f"DT15 Web Demo dang chay tai http://{SERVER_HOST}:{SERVER_PORT} "
-        f"(PostgreSQL: {PG_HOST}:{PG_PORT}/{PG_DB})",
+        f"(PostgreSQL: {db_label})",
         flush=True,
     )
     try:
