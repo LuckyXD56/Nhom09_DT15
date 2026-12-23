@@ -2,8 +2,8 @@
 -- ĐỀ TÀI DT15: HỆ THỐNG THI TRẮC NGHIỆM TRỰC TUYẾN
 -- Tệp: src/01_schema.sql
 -- Mục tiêu (CLO1): Khởi tạo lược đồ cơ sở dữ liệu PostgreSQL 18 hoàn chỉnh
---   gồm 9 bảng, khóa chính, khóa ngoại, ràng buộc CHECK, UNIQUE, NOT NULL
---   và các chỉ mục tối ưu hóa truy vấn.
+--   gồm 10 bảng, khóa chính, khóa ngoại, ràng buộc CHECK, UNIQUE, NOT NULL
+--   và 8 chỉ mục tối ưu hóa truy vấn.
 -- Lưu ý: Tệp chạy idempotent trên cơ sở dữ liệu trống hoặc đã tồn tại bảng.
 -- ============================================================================
 

@@ -6,7 +6,7 @@
 --   tren co so du lieu sach voi 0 loi chua duoc xu ly (zero unhandled errors).
 --   Bao gom:
 --     - Phan 1: Kiem thu 4 ham trong 05_functions.sql (>= 2 ca: hop le + loi)
---     - Phan 2: Kiem thu 3 trigger trong 06_triggers.sql (hop le + vi pham + CASCADE)
+--     - Phan 2: Kiem thu 5 trigger trong 06_triggers.sql (hop le + vi pham + CASCADE + chong gian lan)
 --     - Phan 3: Kiem thu 3 thu tuc trong 04_procedures.sql (hop le + vi pham)
 --     - Phan 4: Minh chung trong tam DT15 - Sinh 5 de thi tu cung ma tran
 --               ma_tran_id = 1 ('MT_GK_2026') kem truy van chung minh khop ma tran
